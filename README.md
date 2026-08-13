@@ -110,7 +110,5 @@ sql-qa-validation/
 ├── queries/
 │   └── SQL_Test_Queries.sql
 │
-├── docs/
-│   └── SQL_Test_Summary.md
-│
-└── test-evidence/
+└── docs/
+    └── SQL_Test_Summary.md
