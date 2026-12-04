@@ -1,114 +1,68 @@
 # SQL QA Validation — Employee Management Database
 
-## 📌 Project Overview
+This project contains SQL-based checks for a sample employee management database. It is intended to demonstrate how QA engineers inspect records, relationships, data quality, and simple business rules using SQLite.
 
-This project demonstrates database testing and SQL validation skills using a simulated Employee Management Database.
+## Database
 
-The project was created to practice backend data validation from a QA perspective, including data retrieval, filtering, sorting, aggregation, JOIN validation, data integrity checks, and negative testing.
+The sample database is stored at `database/employee_management.db`.
 
-## 🎯 Testing Objective
+Main tables:
 
-The objective was to validate employee and department data using SQL queries and identify potential data-quality or integrity issues.
+- `departments`: `department_id`, `department_name`
+- `employees`: `employee_id`, `employee_name`, `email`, `department_id`, `salary`, `status`
 
-## 🛠️ Tools & Technologies
+## Run the queries
 
-- SQLite
-- SQL
-- VS Code
-- Git
-- GitHub
+Python 3 is sufficient; the runner uses the standard-library `sqlite3` module.
 
-## 🗄️ Database Structure
+```bash
+python scripts/run_queries.py
+```
 
-### Departments
+To print the rows returned by each query:
 
-| Column | Type | Description |
-|---|---|---|
-| department_id | INTEGER | Unique department identifier |
-| department_name | TEXT | Department name |
+```bash
+python scripts/run_queries.py --show-rows
+```
 
-### Employees
+To use another SQLite database:
 
-| Column | Type | Description |
-|---|---|---|
-| employee_id | INTEGER | Unique employee identifier |
-| employee_name | TEXT | Employee name |
-| email | TEXT | Employee email |
-| department_id | INTEGER | Department reference |
-| salary | REAL | Employee salary |
-| status | TEXT | Active / Inactive |
+```bash
+python scripts/run_queries.py --database path/to/your.db
+```
 
-## 🧪 Test Coverage
+The runner reads `queries/SQL_Test_Queries.sql`, executes each labelled statement, reports the number of returned rows, and exits with a non-zero status if a query fails to execute.
 
-The project contains **20 SQL test cases** covering:
+## Query coverage
 
-- SELECT queries
-- WHERE filtering
-- ORDER BY sorting
-- COUNT validation
-- GROUP BY
-- HAVING
-- INNER JOIN
-- LEFT JOIN
-- BETWEEN
-- IN / NOT IN
-- IS NULL
-- AVG
-- MIN / MAX
-- Subqueries
-- Duplicate detection
-- Missing-data detection
-- Invalid-value detection
-- Data-integrity validation
-- Negative testing
-- Business-rule validation
+The 20 queries cover:
 
-## 📊 Test Execution Results
-
-| Metric | Result |
-|---|---:|
-| Total Test Cases | 20 |
-| Passed | 20 |
-| Failed | 0 |
-| Pass Rate | 100% |
-
-## 🔍 QA Validation Examples
-
-### Data Validation
-
-Validated active and inactive employee records and employee counts.
-
-### Relationship Validation
-
-Used JOIN queries to verify employee-to-department relationships.
-
-### Data Integrity
-
-Checked for:
-
-- Duplicate employee IDs
-- Duplicate email addresses
+- Active and inactive employee filtering
+- Salary sorting, ranges, averages, minimums, and maximums
+- Employee and department counts
+- Employee-to-department joins
 - Invalid department references
+- Duplicate IDs and email addresses
 - Missing required values
-- Invalid salaries
-- Invalid employee statuses
+- Unexpected employee statuses and invalid salary values
+- Basic business-rule checks
 
-### Business Rule Validation
+## Important distinction
 
-Validated salary ranges and identified the highest- and lowest-paid employees.
+Most statements are diagnostic SELECT queries. A query that executes successfully is not automatically proof that the underlying data is correct: for example, duplicate-detection queries should ideally return zero rows, while employee-list queries are expected to return records. Review the returned data against the expected business rules before recording a PASS or FAIL.
 
-## 📁 Project Structure
+The previous summary file contains an example execution record. Run the script against the current database before reporting fresh test results.
+
+## Project structure
 
 ```text
-sql-qa-validation/
-│
-├── README.md
-│
-├── database/
-│   └── employee_management.db
-│
-├── queries/
-│   └── SQL_Test_Queries.sql
-│
-└── docs/
-    └── SQL_Test_Summary.md
+database/
+  employee_management.db
+queries/
+  SQL_Test_Queries.sql
+scripts/
+  run_queries.py
+docs/
+  SQL_Test_Summary.md
+README.md
+```
